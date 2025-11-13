@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Amazon — Mini Clone</title>
+   
+
+   <link rel="stylesheet" href="amazonclone.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">mini-amazon</div>
+    <div class="search">
+      <input id="searchInput" placeholder="Search for products, brands and more" />
+      <button id="searchBtn">Search</button>
+    </div>
+    <nav class="nav">
+      <button id="accountBtn">Hello, Sign in</button>
+      <button id="ordersBtn">Orders</button>
+      <div class="cart">
+        <button id="cartBtn">Cart 🛒</button>
+        <div id="cartCount" class="badge" style="display:none">0</div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <aside class="filters card">
+      <h3>Categories</h3>
+      <label><input type="radio" name="category" value="all" checked /> All</label>
+      <label><input type="radio" name="category" value="electronics" /> Electronics</label>
+      <label><input type="radio" name="category" value="books" /> Books</label>
+      <label><input type="radio" name="category" value="home" /> Home</label>
+
+      <hr style="margin:10px 0" />
+      <h3>Sort</h3>
+      <select id="sortSelect" style="width:100%;padding:8px;border-radius:6px;border:1px solid #ddd">
+        <option value="default">Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+      </select>
+    </aside>
+
+    <section>
+      <div class="card" style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <h2 style="font-size:18px">Top picks for you</h2>
+          <p style="color:#555;font-size:14px">Simple Amazon-like frontend demo built with vanilla HTML/CSS/JS</p>
+        </div>
+        <div style="font-size:14px;color:#555">Showing <span id="resultCount">0</span> items</div>
+      </div>
+
+      <div id="productGrid" class="products"></div>
+    </section>
+  </main>
+
+  <!-- Cart drawer -->
+  <div id="cartDrawer" class="cart-drawer">
+    <div class="cart-header">
+      <strong>Your Cart</strong>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <!-- items go here -->
+    </div>
+    <div class="cart-footer">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong>Total</strong>
+        <strong id="cartTotal">₹0</strong>
+      </div>
+      <button id="checkoutBtn" style="width:100%;padding:10px;border-radius:6px;border:0;background:#ffd700;cursor:pointer">Proceed to Checkout</button>
+    </div>
+  </div>
+
+   <script src="amazonclone.js"></script>
+</body>
+</html>
